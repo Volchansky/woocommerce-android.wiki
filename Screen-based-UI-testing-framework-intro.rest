@@ -1,0 +1,66 @@
+Reference rev. 0.3
+
+Original link for Automatticians is here https://href.li/?https://github.com/woocommerce/woocommerce-android/pull/2365
+
+Introduction
+--------------------------------------------
+We use screenshot UI test framework for automating end to end tests that test the complete flow of an app from business perspective.
+Tests provide business flow and logic represented in so called **screen robots** (Robot Pattern) that describe behavior models for specific views. 
+This makes your tests more expressive, readable and easier to update if something in the UI changes.
+
+This is how we achieve separation of concerns in our testing and lower maintenance costs.
+
+
+Test framework structure
+--------------------------------------------
+
+Tests can be found under **tests** package
+
+**Screens (logic that interacts with the app pages):** login, mystore, orders, products, reviews are the main screens that provide business logic for the tests.
+
+**Package:** com.woocommerce.android.screenshots
+
+< *login* >
+The login screens: UI layer code for login in with different credentials. Connecting to the stores.
+
+< *mystore* >
+The mystore screens: UI layer code for the mystore screens. Main screens that serve as a starting point after login task (Dashboard, statistics, banners).
+
+< *orders* >
+The orders screens: UI layer code for the orders screens. Provides multiple tasks on orders (search, select items, sorting, chenge details of orders, etc.)
+
+< *products* >
+The products screens: UI layer code for the products screens. Provides multiple tasks on products (updating and manipulating products, etc.)
+
+< *reviews* >
+The reviews screens: UI layer code for the reviews screens. Manipulating and updating reviews.
+
+< *settings* >
+- The settings screens: UI layer code for the settings screens. Manipulating and updating settings (Beta features, logout, )
+
+< *Screens* >
+- Utility Class: implements low-level logic (e.g waits, scrolls, clicks, typeIns, selects, etc.)
+
+< *TabComponent* >
+- Navigation Component: navigation functionality between views (Switches tabs)
+
+< *NestedScrollViewExtension* >
+- Scroll task utility class: support class for scroll actions
+
+< *TestBase* >
+- Utility Class: Used to setup pre/post-conditions for tests(login, logout)
+
+< *TestDataGenerator* >
+- Utility Class: Used to provide test data (Strings/Integers) for tests(login, logout)
+
+**Libraries:**
+
+Screengrab – takes screenshots
+
+How to run in IDE:
+-----------------------------------------------
+
+    Run > Edit Configurations…
+    Add the disableMocks true argument
+
+
